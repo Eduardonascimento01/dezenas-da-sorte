@@ -143,7 +143,7 @@ button.principal {
 
 button.largo { width: 100%; margin-top: 1rem; min-height: 52px; font-size: 1.0625rem; }
 
-button.pequeno { min-height: 40px; padding: 0.375rem 0.75rem; font-size: 0.9375rem; }
+button.pequeno { min-height: 44px; padding: 0.375rem 0.75rem; font-size: 0.9375rem; }
 
 .opcao[aria-pressed="true"] {
   background-color: var(--azul-claro);

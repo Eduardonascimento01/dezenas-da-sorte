@@ -13,7 +13,7 @@
     jogo: JOGOS.lotofacil,
     periodo: "todos",
     dados: {},          // por id do jogo: { cache, ultimo, avisos }
-    carregando: null,   // id do jogo que está sendo carregado
+    baixando: {},       // por id do jogo: o pedido em andamento (para não baixar duas vezes)
     gerados: []
   };
 
@@ -92,12 +92,13 @@
   async function carregar(id) {
     const jogo = JOGOS[id];
     if (estado.dados[id]) { mostrarDados(); return; }
-    estado.carregando = id;
     $("gerar").disabled = true;
     ["sec-resultado", "sec-montar", "sec-frequencia"].forEach((s) => { $(s).hidden = true; });
     status(`Baixando os resultados da ${jogo.nome}...`);
     try {
-      const r = await carregarJogo(jogo);
+      // Se este jogo já está sendo baixado, espera o mesmo pedido em vez de começar outro
+      if (!estado.baixando[id]) estado.baixando[id] = carregarJogo(jogo);
+      const r = await estado.baixando[id];
       estado.dados[id] = r;
       if (estado.jogo.id !== id) return; // a pessoa já trocou de jogo
       mostrarDados();
@@ -105,7 +106,7 @@
       if (estado.jogo.id !== id) return;
       status("Não consegui baixar os resultados. Confira a internet e tente de novo.", "erro", "Tentar de novo", () => carregar(id));
     } finally {
-      if (estado.carregando === id) estado.carregando = null;
+      delete estado.baixando[id];
     }
   }
 
