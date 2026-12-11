@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://loteriascaixa-api.herokuapp.com https://servicebus2.caixa.gov.br; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Gera jogos da Mega-Sena, Lotofácil, Quina e Lotomania com as dezenas que mais saem, mostra o custo e a chance real.">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Dezenas da Sorte</title>
+  <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icone-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <header>
+    <h1>Dezenas da Sorte</h1>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="t-jogo">
+      <h2 id="t-jogo">Escolha o jogo</h2>
+      <div class="grade-jogos" id="botoes-jogo" role="group" aria-label="Jogo"></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section class="cartao" id="sec-resultado" aria-labelledby="t-resultado" hidden>
+      <h2 id="t-resultado">Último resultado</h2>
+      <div id="resultado"></div>
+    </section>
+
+    <section class="cartao" id="sec-montar" aria-labelledby="t-montar" hidden>
+      <h2 id="t-montar">Montar os jogos</h2>
+
+      <p class="rotulo" id="r-periodo">Contar</p>
+      <div class="grade-duas" role="group" aria-labelledby="r-periodo">
+        <button type="button" class="opcao" data-periodo="todos" aria-pressed="true">Todos os concursos</button>
+        <button type="button" class="opcao" data-periodo="ultimos100" aria-pressed="false">Últimos 100</button>
+      </div>
+
+      <label class="rotulo" for="qtd">Quantos jogos</label>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Menos um jogo">−</button>
+        <input type="number" id="qtd" inputmode="numeric" min="1" max="50" value="6">
+        <button type="button" id="mais" aria-label="Mais um jogo">+</button>
+      </div>
+      <p class="dica" id="dica-qtd">De 1 a 50 jogos.</p>
+
+      <button type="button" class="principal largo" id="gerar">Gerar jogos</button>
+    </section>
+
+    <section class="cartao" id="sec-jogos" aria-labelledby="t-jogos" hidden>
+      <h2 id="t-jogos">Seus jogos</h2>
+      <ol class="lista-jogos" id="lista-jogos"></ol>
+      <div class="acoes">
+        <button type="button" id="copiar-todos">Copiar todos</button>
+        <button type="button" id="gerar-outros">Gerar outros</button>
+        <button type="button" id="guardar">Guardar estes jogos</button>
+      </div>
+      <div class="resumo" id="resumo"></div>
+      <p class="aviso">As dezenas que mais saíram não têm mais chance no próximo sorteio. Cada sorteio é independente. Jogue só o que você pode perder.</p>
+    </section>
+
+    <section class="cartao" id="sec-frequencia" hidden>
+      <details id="det-frequencia">
+        <summary>Mostrar as dezenas que mais saem</summary>
+        <ol class="grade-frequencia" id="frequencia"></ol>
+        <p class="dica" id="base-frequencia"></p>
+      </details>
+    </section>
+
+    <section class="cartao" id="sec-guardados" aria-labelledby="t-guardados">
+      <h2 id="t-guardados">Meus jogos guardados</h2>
+      <div id="guardados"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Resultados: API Loterias CAIXA (guto-alves) e site da Caixa. Uso pessoal. Este site não tem ligação com a Caixa.</p>
+    <p id="precos"></p>
+  </footer>
+
+  <script src="jogos.js"></script>
+  <script src="gerador.js"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
